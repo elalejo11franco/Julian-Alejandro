@@ -81,6 +81,21 @@ class linked_list:
         if not encontrado:
             print("No se encontro la cancion")
 
+        def search(self, search):
+            current = self.head
+            encontrado = False
+            search = search.lower()
+            while current is not None:
+                if search in current.data[0].lower() or search in current.data[1].lower():
+                    print("Cancion enconcontrada")
+                    current.show()
+                    encontrado = True
+                    current = current.next
+            if not encontrado:
+                print("No se encontro la cancion")
+
+
+
 
 # ---Menu----
 lista = linked_list()
@@ -93,7 +108,7 @@ while True:
     print("4. salir")
 
 
-    opcion = input("Elija una opcion")
+    opcion = input("Elija una opcion: ")
 
 
     if opcion == "1":
@@ -120,12 +135,16 @@ while True:
 
     elif opcion == "2":
         buscar_texto = input("Ingrese titulo o artistas a buscar: ")
-        lista.buscar(buscar_texto)
+        lista.search(buscar_texto)
 
     elif opcion == "3":
         lista.show()
     
     elif opcion == "4":
+        nombre_eliminar = input("Ingrese el titulo de la cancion a eliminar: ")
+        lista.deleted_in(nombre_eliminar)
+
+    elif opcion == "5":
         print("Saliendo del programa")
         break
 
