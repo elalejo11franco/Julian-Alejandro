@@ -114,7 +114,7 @@ while True:
         Titulo = input("Inserte el Titulo de la cancion: ")
         artsta = input("Inserte el nombre del artista:")
         ano = input("Inserte el año de la cancion:")
-        genero = input("Inserte el año de la cancion:")
+        genero = input("Inserte el genero de la cancion:")
         new_list.insert_first((Titulo, artsta, ano, genero))
     elif opcion == "2" :
         print("Buscar cancion")

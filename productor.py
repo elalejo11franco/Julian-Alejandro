@@ -67,7 +67,8 @@ while True:
     print("1. Insertar cancion")
     print("2. Buscar cancion")
     print("3. Mostrar canciones")
-    print("4. Salir")
+    print("4. eliminar cancion ")
+    print("5. Salir")
     
     opcion = input("Seleccione una opcion: ")
     
@@ -81,13 +82,46 @@ while True:
         new_list.insert_last([titulo, artista, anio, genero])
         
     elif opcion == "2":
-        print("Buscar cancion")
+        buscar_texto = input("Ingrese titulo o artistas a buscar: ")
+        new_list.search(buscar_texto)
     elif opcion == "3":
         print("Mostrar canciones")
         new_list.show_list()
     elif opcion == "4":
         print("Programa terminado")
         break
+    elif opcion == "5":
+        print("Eliminando cancion")
+        break
         
     else:
         print("Opcion no valida")
+        
+        
+    def deleted_in(self,position):
+        if self.head in None:
+            print("La lista esta vacia")
+            return
+        if position < 0 or position >= self.size:
+            print("Posicion invalida")
+            return
+        if position == 0:
+            self.head = self.head.next
+            if self.head is None: # la lista quedo vacia
+                self.tail = None
+                self.size  -=1 
+                return
+        previous = self.head 
+        k = 0
+        
+        while k < position - 1:
+            previous = previous.next
+            k =+ 1
+        
+        nodo_a_borrar = previous.next
+        previous.next = nodo_a_borrar.next
+        
+        if nodo_a_borrar == self.tail:
+            self.tail = previous
+            
+            self.size -= 1
